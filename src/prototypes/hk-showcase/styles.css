@@ -1,0 +1,144 @@
+@font-face {
+  font-family: 'Venus Rising HKS';
+  src: url('/hk-showcase/fonts/Venus-Rising-Rg.otf') format('opentype');
+  font-display: swap;
+}
+
+.hks {
+  --red: #af272f;
+  --ink: #112228;
+  --mute: #5b6a6e;
+  --line: #dfe4e4;
+  --soft: #f3f5f5;
+  --grey: #c9d1d1;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  font-family: 'Mona Sans', ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hks .display {
+  font-family: 'Venus Rising HKS', 'Mona Sans', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+
+/* Signature shape: one corner sinks inward. */
+.hks .scoop-bl {
+  -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--r, 88px), #000 calc(var(--r, 88px) + 0.5px));
+  mask: radial-gradient(circle at 0 100%, transparent var(--r, 88px), #000 calc(var(--r, 88px) + 0.5px));
+}
+.hks .scoop-tr {
+  -webkit-mask: radial-gradient(circle at 100% 0, transparent var(--r, 72px), #000 calc(var(--r, 72px) + 0.5px));
+  mask: radial-gradient(circle at 100% 0, transparent var(--r, 72px), #000 calc(var(--r, 72px) + 0.5px));
+}
+.hks .scoop-br {
+  -webkit-mask: radial-gradient(circle at 100% 100%, transparent var(--r, 72px), #000 calc(var(--r, 72px) + 0.5px));
+  mask: radial-gradient(circle at 100% 100%, transparent var(--r, 72px), #000 calc(var(--r, 72px) + 0.5px));
+}
+
+/* Image layer that wipes in from the left. */
+.hks .wipe {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s var(--ease);
+}
+.hks .wipe.on {
+  clip-path: inset(0 0 0 0);
+}
+.hks .wipe img {
+  transform: scale(1.06);
+  transition: transform 6s var(--ease);
+}
+.hks .wipe.on img {
+  transform: scale(1);
+}
+
+.hks .fade {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.hks .fade.on {
+  opacity: 1;
+}
+
+/* Text that rises in when it becomes active. */
+.hks .rise {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+.hks .rise.on {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hks-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hks .fill {
+  transform-origin: left;
+  animation: hks-fill var(--dur, 7s) linear forwards;
+}
+
+.hks .link-u {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+.hks .link-u:hover {
+  background-size: 100% 1px;
+}
+
+.hks .mega {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.hks .mega.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.hks .no-bar {
+  scrollbar-width: none;
+}
+.hks .no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hks .wipe,
+  .hks .wipe img,
+  .hks .rise,
+  .hks .fade {
+    transition: none;
+  }
+  .hks .fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hks-swap {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
